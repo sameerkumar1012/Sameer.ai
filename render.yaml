@@ -13,7 +13,7 @@ services:
       - key: LLM_MODEL
         value: gemini-2.5-flash
       - key: TOP_K
-        value: "3"
+        value: "5"
       - key: FAQ_THRESHOLD
         value: "0.4"
       - key: ALLOWED_ORIGINS

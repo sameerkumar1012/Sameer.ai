@@ -11,7 +11,7 @@ Dayananda Sagar College of Engineering, Bangalore
 
 ## About
 
-Sameer Kumar is an AI Customer Success Associate passionate about building production-ready AI applications, RAG systems, data engineering pipelines, and scalable backend services. He enjoys solving real-world problems using Python, FastAPI, AWS, and modern LLM technologies.
+Sameer Kumar is an engineer in a client-facing role at an AI SaaS company, handling 8 enterprise accounts worth INR 5 Cr+ a year across banking, insurance and healthcare. He turns what customers need into clear requirements, and builds RAG systems, AI agents and data tools with Python, SQL and AWS.
 
 ## Interview Scheduling
 

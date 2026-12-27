@@ -38,7 +38,7 @@ DATABASE_URL = os.getenv("DATABASE_URL")
 # Retrieval
 # ------------------------
 
-TOP_K = int(os.getenv("TOP_K", 3))
+TOP_K = int(os.getenv("TOP_K", 5))
 
 FAQ_THRESHOLD = float(os.getenv("FAQ_THRESHOLD", 0.4))
 

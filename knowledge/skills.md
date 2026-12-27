@@ -4,9 +4,14 @@
 - Python
 - SQL
 - C
+- FastAPI
+- REST APIs
+- Streamlit
+- Docker
+- Git
 
 ## Cloud & Data Warehousing
-- AWS (S3, Lambda, Athena)
+- AWS (Bedrock, EC2, S3, Lambda, Athena, DynamoDB)
 - Snowflake
 
 ## Data Engineering
@@ -28,7 +33,6 @@
 - Excel (Advanced)
 
 ## Libraries & Frameworks
-- FastAPI
 - Pandas
 - NumPy
 - PySpark
@@ -36,14 +40,25 @@
 - LangGraph
 
 ## AI & GenAI
+- LLMs
 - RAG (Retrieval-Augmented Generation)
+- AI Agents
+- CrewAI
+- FAISS
 - Prompt Engineering
 - LLM Applications
+- n8n
 
 ## Databases
 - MySQL
+- PostgreSQL
 
-## Business Skills
-- KPI Tracking
+## Customer & Product
+- Client Onboarding
 - Requirement Gathering
-- Stakeholder Communication
+- User Stories
+- Stakeholder Management
+- Escalations
+- Product Demos
+- CRM Tools
+- KPI Tracking

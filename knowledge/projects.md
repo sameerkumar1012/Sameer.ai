@@ -2,15 +2,16 @@
 
 ## Sameer.AI (PortfolioGPT)
 
-**Technologies:** FastAPI, Streamlit, PostgreSQL, SQLAlchemy, FAISS, Docker, AWS Bedrock, Amazon Titan Embeddings, Claude Haiku
+**Technologies:** Python, FastAPI, PostgreSQL, SQLAlchemy, FAISS, Docker, Amazon Bedrock, Gemini
 
-A conversational portfolio chatbot using a hybrid Retrieval-Augmented Generation pipeline with a PostgreSQL FAQ cache and FAISS semantic retrieval powered by Amazon Bedrock.
+A conversational portfolio chatbot that answers questions about Sameer, searching first and using an LLM only if needed, using a hybrid Retrieval-Augmented Generation pipeline with a PostgreSQL FAQ cache and FAISS semantic retrieval.
 
-- Architecture: User → FastAPI → security guards → PostgreSQL FAQ cache (pg_trgm) → FAISS + Titan embeddings → Bedrock LLM → sanitized response.
+- Architecture: User → FastAPI → security guards → PostgreSQL FAQ cache (pg_trgm) → FAISS semantic retrieval → Gemini LLM → sanitized response.
 - Two-tier retrieval: common questions resolve from the FAQ cache without any LLM call; only novel questions pay for embedding and generation.
+- Originally built on AWS Bedrock (Titan Embeddings and Claude Haiku), later migrated to Google Gemini for both embeddings and generation.
 - Security layer covering prompt injection detection, malicious code request filtering, output sanitization and a daily cost budget.
 - Answers are grounded strictly in retrieved context, with an explicit refusal when the corpus does not cover the question.
-- Skills demonstrated: RAG, hybrid retrieval, semantic search, FastAPI, Docker, AWS Bedrock, prompt security.
+- Skills demonstrated: RAG, hybrid retrieval, semantic search, FastAPI, Docker, prompt security.
 
 ---
 
@@ -60,13 +61,13 @@ A self-service meeting scheduler that reads and writes Sameer's real Google Cale
 
 ## AI Job Agent
 
-**Technologies:** Python, APScheduler, SentenceTransformers, Gemini, Groq Llama, PyPDF, Pandas, Telegram Bot API
+**Technologies:** Python, CrewAI, LangChain, APScheduler, SentenceTransformers, Gemini, Groq Llama, PyPDF, Pandas, Telegram Bot API
 
-An autonomous AI agent that searches jobs, parses resumes, computes semantic similarity, verifies fresher roles with LLMs, and sends Telegram alerts.
+An autonomous AI agent that finds roles, scores them against a resume using semantic similarity, verifies fresher roles with LLMs, and sends matches to Telegram.
 
 - Architecture: Scheduler → job APIs → resume parser → embeddings → cosine similarity → Gemini/Groq evaluation → Telegram.
 - Features automated job search, resume matching, semantic search, duplicate filtering and notifications.
-- Skills demonstrated: embeddings, semantic search, cosine similarity, prompt engineering, resume parsing.
+- Skills demonstrated: embeddings, semantic search, cosine similarity, prompt engineering, resume parsing, CrewAI, LangChain.
 
 ---
 
@@ -91,3 +92,43 @@ A LeetCode revision assistant that imports solved questions, stores them in SQLi
 - Architecture: LeetCode → importer → SQLite → difficulty analysis → revision selector → Streamlit dashboard.
 - Features daily revision generation, progress tracking, question categorization and a dashboard.
 - Skills demonstrated: automation, SQLAlchemy, Streamlit, data management.
+
+---
+
+## E-commerce Recommendation System
+
+**Technologies:** PySpark, Spark ALS
+
+A product recommendation engine built with Spark's Alternating Least Squares (ALS) collaborative filtering algorithm.
+
+- Skills demonstrated: PySpark, recommendation systems, collaborative filtering.
+
+---
+
+## Job Apply Copilot
+
+**Technologies:** Chrome Extension, JavaScript
+
+A Chrome extension that assists with job applications directly in the browser.
+
+- Skills demonstrated: browser extension development, automation.
+
+---
+
+## AI Video Digest
+
+**Technologies:** n8n
+
+An automated workflow that digests video content using n8n.
+
+- Skills demonstrated: workflow automation, n8n.
+
+---
+
+## Zepto Sales Dashboard
+
+**Technologies:** SQL, Tableau
+
+A sales analytics dashboard built on SQL queries and visualized in Tableau.
+
+- Skills demonstrated: SQL, data visualization, Tableau.
