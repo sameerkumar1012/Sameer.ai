@@ -1,27 +1,20 @@
-import json
-import boto3
-from backend.config import AWS_REGION, EMBEDDING_MODEL
+from google import genai
+from google.genai import types
 
-client = boto3.client(
-    service_name="bedrock-runtime",
-    region_name=AWS_REGION
-)
+from backend.config import EMBEDDING_MODEL, GEMINI_API_KEY
+
+client = genai.Client(api_key=GEMINI_API_KEY)
 
 
 def get_embedding(text: str):
 
-    body = {
-        "inputText": text
-    }
-
-    response = client.invoke_model(
-        modelId=EMBEDDING_MODEL,
-        body=json.dumps(body)
+    response = client.models.embed_content(
+        model=EMBEDDING_MODEL,
+        contents=text,
+        config=types.EmbedContentConfig(output_dimensionality=768)
     )
 
-    response_body = json.loads(response["body"].read())
-
-    return response_body["embedding"]
+    return response.embeddings[0].values
 
 
 if __name__ == "__main__":

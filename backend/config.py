@@ -9,19 +9,19 @@ load_dotenv()
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 # ------------------------
-# AWS
+# Gemini
 # ------------------------
 
-AWS_REGION = os.getenv("AWS_REGION", "us-east-1")
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 
 EMBEDDING_MODEL = os.getenv(
     "EMBEDDING_MODEL",
-    "amazon.titan-embed-text-v2:0"
+    "gemini-embedding-001"
 )
 
 LLM_MODEL = os.getenv(
     "LLM_MODEL",
-    "amazon.nova-lite-v1:0"
+    "gemini-2.5-flash"
 )
 
 # ------------------------

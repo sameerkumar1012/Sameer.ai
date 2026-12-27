@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: sameer-ai-backend
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /healthz
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: EMBEDDING_MODEL
+        value: gemini-embedding-001
+      - key: LLM_MODEL
+        value: gemini-2.5-flash
+      - key: TOP_K
+        value: "3"
+      - key: FAQ_THRESHOLD
+        value: "0.4"
+      - key: ALLOWED_ORIGINS
+        value: http://localhost:3000
+      - key: BACKEND_SHARED_SECRET
+        sync: false

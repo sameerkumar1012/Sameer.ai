@@ -1,11 +1,9 @@
-import boto3
+from google import genai
+from google.genai import types
 
-from backend.config import AWS_REGION, LLM_MODEL
+from backend.config import GEMINI_API_KEY, LLM_MODEL
 
-client = boto3.client(
-    "bedrock-runtime",
-    region_name=AWS_REGION
-)
+client = genai.Client(api_key=GEMINI_API_KEY)
 
 
 def generate_answer(question: str, chunks: list):
@@ -22,9 +20,7 @@ def generate_answer(question: str, chunks: list):
         ]
     )
 
-    system = [
-        {
-            "text": """
+    system = """
 You are PortfolioGPT, an AI assistant that answers questions about Sameer Kumar.
 
 Rules:
@@ -48,8 +44,6 @@ I couldn't find that information in Sameer's portfolio.
 8. Use Markdown formatting.
 9. Prefer bullet points when listing information.
 """
-        }
-    ]
 
     user_prompt = f"""
 Context:
@@ -61,27 +55,18 @@ Question:
 {question}
 """
 
-    response = client.converse(
-        modelId=LLM_MODEL,
-        system=system,
-        messages=[
-            {
-                "role": "user",
-                "content": [
-                    {
-                        "text": user_prompt
-                    }
-                ]
-            }
-        ],
-        inferenceConfig={
-            "maxTokens": 350,
-            "temperature": 0.1,
-            "topP": 0.9
-        }
+    response = client.models.generate_content(
+        model=LLM_MODEL,
+        contents=user_prompt,
+        config=types.GenerateContentConfig(
+            system_instruction=system,
+            max_output_tokens=350,
+            temperature=0.1,
+            top_p=0.9,
+        )
     )
 
-    return response["output"]["message"]["content"][0]["text"]
+    return response.text
 
 
 if __name__ == "__main__":
