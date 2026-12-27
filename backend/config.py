@@ -25,6 +25,17 @@ LLM_MODEL = os.getenv(
 )
 
 # ------------------------
+# Groq (fallback)
+# ------------------------
+
+# Optional. Used only if the Gemini call in llm_service.py fails, so a
+# single provider's rate limit or outage doesn't take the chatbot down.
+
+GROQ_API_KEY = os.getenv("GROQ_API_KEY")
+
+GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
+
+# ------------------------
 # Database
 # ------------------------
 

@@ -1,9 +1,28 @@
 from google import genai
 from google.genai import types
+from groq import Groq
 
-from backend.config import GEMINI_API_KEY, LLM_MODEL
+from backend.config import GEMINI_API_KEY, GROQ_API_KEY, GROQ_MODEL, LLM_MODEL
+from backend.logger import logger
 
 client = genai.Client(api_key=GEMINI_API_KEY)
+
+groq_client = Groq(api_key=GROQ_API_KEY) if GROQ_API_KEY else None
+
+
+def _generate_with_groq(system: str, user_prompt: str) -> str:
+    response = groq_client.chat.completions.create(
+        model=GROQ_MODEL,
+        messages=[
+            {"role": "system", "content": system},
+            {"role": "user", "content": user_prompt},
+        ],
+        max_tokens=350,
+        temperature=0.1,
+        top_p=0.9,
+    )
+
+    return response.choices[0].message.content
 
 
 def generate_answer(question: str, chunks: list):
@@ -55,18 +74,26 @@ Question:
 {question}
 """
 
-    response = client.models.generate_content(
-        model=LLM_MODEL,
-        contents=user_prompt,
-        config=types.GenerateContentConfig(
-            system_instruction=system,
-            max_output_tokens=350,
-            temperature=0.1,
-            top_p=0.9,
+    try:
+        response = client.models.generate_content(
+            model=LLM_MODEL,
+            contents=user_prompt,
+            config=types.GenerateContentConfig(
+                system_instruction=system,
+                max_output_tokens=350,
+                temperature=0.1,
+                top_p=0.9,
+            )
         )
-    )
 
-    return response.text
+        return response.text
+    except Exception as exc:
+        if groq_client is None:
+            raise
+
+        logger.warning("Gemini generation failed, falling back to Groq: %s", exc)
+
+        return _generate_with_groq(system, user_prompt)
 
 
 if __name__ == "__main__":

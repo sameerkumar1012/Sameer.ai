@@ -12,6 +12,10 @@ services:
         value: gemini-embedding-001
       - key: LLM_MODEL
         value: gemini-2.5-flash
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-120b
       - key: TOP_K
         value: "5"
       - key: FAQ_THRESHOLD
